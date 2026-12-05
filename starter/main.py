@@ -63,3 +63,12 @@ def tambah(data: MatkulIn):
     baru = data.model_dump()
     db.append(baru)
     return baru
+
+# PUT /matkul/{kode}: ubah data matkul, 404 bila kode tidak ada
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah(kode: str, data: MatkulIn):
+    for i, m in enumerate(db):
+        if m["kode"] == kode:
+            db[i] = data.model_dump()
+            return db[i]
+    raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
