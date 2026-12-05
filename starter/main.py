@@ -36,3 +36,8 @@ def detail(kode: str):
         if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
+
+# GET /halo/{nama}: membalas pesan sapaan
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
