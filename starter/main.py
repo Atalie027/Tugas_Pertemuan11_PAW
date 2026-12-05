@@ -72,3 +72,12 @@ def ubah(kode: str, data: MatkulIn):
             db[i] = data.model_dump()
             return db[i]
     raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
+
+# DELETE /matkul/{kode}: hapus matkul, 204 bila berhasil, 404 bila tidak ada
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus(kode: str):
+    for i, m in enumerate(db):
+        if m["kode"] == kode:
+            db.pop(i)
+            return
+    raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
