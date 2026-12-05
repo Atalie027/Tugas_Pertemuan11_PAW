@@ -53,3 +53,13 @@ def detail(kode: str):
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
+
+# POST /matkul: tambah matkul baru, 201 bila berhasil, 409 bila kode sudah ada
+@app.post("/matkul", status_code=201, response_model=MatkulOut)
+def tambah(data: MatkulIn):
+    for m in db:
+        if m["kode"] == data.kode:
+            raise HTTPException(status_code=409, detail="Kode matkul sudah ada")
+    baru = data.model_dump()
+    db.append(baru)
+    return baru
